@@ -2,7 +2,6 @@
 
 ## 1. Class diagram
 
-Paste the block below into https://mermaid.live (or draw.io → Arrange → Insert → Mermaid) and export as PNG.
 
 ```mermaid
 classDiagram
@@ -130,8 +129,6 @@ classDiagram
 
 ## 2. How the application is divided (one page)
 
-The program is split into **rules** (model) and **window** (view). The window never changes values itself — it only calls `Game` methods and reads the robots' real values to display them.
-
 | Part | Classes | Responsibility |
 |---|---|---|
 | Constants | `GameConstants` | Every fixed number (30 health, costs, 20 rounds…) is defined once. |
@@ -142,7 +139,6 @@ The program is split into **rules** (model) and **window** (view). The window ne
 | Game rules | `Game`, `GameException` | Starts/resets a game, validates every move, applies cost → effect → expire opponent's shield, records history, switches turns, and decides win/draw. Any invalid move throws `GameException` *before* anything changes. |
 | Window | `GameWindow` (final submission) | Name field, buttons, labels and message area. Catches `GameException` and shows its message. |
 
-Both the human and the computer go through the same `Game.playMove(player, move)`, so the rules are written once.
 
 ## 3. Work split (5 people)
 
@@ -155,5 +151,3 @@ Both the human and the computer go through the same `Game.playMove(player, move)
 | 5 | — (starts GUI early) | `GameWindow` layout and display: name field, labels for both robots, round/turn/result, move buttons with costs, latest moves, message area, enabling/disabling buttons |
 
 Reviewing: each person reviews the next person's code (1→2, 2→3, 3→4, 4→5, 5→1) and fills "Reviewed by" in the contribution record.
-
-**Deadlines:** Checkpoint in the lab sessions the week after the autumn break (diagram + this page + core classes). Final: source code + Contribution and Originality Forms before 11:59 pm on 13 Dec.
